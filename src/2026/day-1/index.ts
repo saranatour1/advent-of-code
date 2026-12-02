@@ -7,7 +7,7 @@ export const main = () => {
 }
 
 const part1 = () => {
-  const li = readLines();
+  const li = readLines(null).split('\n').map(n => Number(n));
 
   const sequence = new Map<number, number>();
 
@@ -24,7 +24,7 @@ const part1 = () => {
 
 
 const part2 = () => {
-  const li = readLines();
+  const li = readLines(null).split('\n').map(n => Number(n));
 
   const sequence = new Map<number, number>();
 
@@ -68,9 +68,7 @@ const exampleOutput = 186276
 
 
 /** shared READ LINES OF TEXT AND RETURN AN ARRAY OF NUMBERS, ORDER DOES NOT MATTER */
-const readLines = () => {
-  const file = readFileSync('./src/2026/day-1/input.txt', 'utf-8')
-  const lines = file.split('\n').map(n => Number(n))
-
-  return lines
+export const readLines = (filePath:string | null) => {
+  const file = readFileSync(filePath ?? './src/2026/day-1/input.txt', 'utf-8')
+  return file
 }
